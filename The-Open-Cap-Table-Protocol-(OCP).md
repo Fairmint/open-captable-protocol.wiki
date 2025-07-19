@@ -224,3 +224,17 @@ Every position operation undergoes multiple validation layers:
 ● Share  authorization  checks  ensure  operations  remain  within  issuer  and  class  limits.  The  system  tracks available  shares  at  multiple  levels,  preventing  unauthorized  dilution  while  enabling  controlled  issuance programs. 
 
 ● Transfer  restrictions  are  enforced  through  programmable  rules.  Vesting  schedules,  lockup  periods,  and regulatory requirements are checked before any transfer is executed. This ensures compliance while enabling automated processing of approved transactions. 
+
+# Protocol Extensions 
+
+The  Open Cap Table Protocol (OCP) architecture is modular by design, enabling continuous evolution through new facets.  Each  facet  gains  immediate  access  to  the  core  storage  layer  and  inherits  OCP’s  robust  access  control framework,  facilitating  rapid  feature  development—whether  for  advanced  compliance,  enhanced  reporting,  or additional security types. 
+
+This modular design fosters a dynamic ecosystem of extensions, allowing developers to quickly build new capabilities while ensuring consistency and security across the protocol. 
+
+## Extension Example: The ‘Certificate’ as Proof of Ownership 
+
+Historically,  physical  share  certificates  provided tangible proof of equity ownership—something shareholders could hold  in  their  hands.  This  extension  reimagines  this traditional certificate as an onchain certificate in the form of a non-transferable NFT, providing: 
+
+●  Real-Time Visibility: Ownership details automatically update when share transfers or vesting events alter stakeholder positions. 
+●  Privacy Preservation: Anonymous identifiers ensure no personal data appears onchain. 
+●  Easy Integration: External applications, such as cap table dashboards or financing platforms, can query NFT metadata in real-time, eliminating manual reconciliations and streamlining verification processes.
