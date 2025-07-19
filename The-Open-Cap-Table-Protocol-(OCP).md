@@ -9,10 +9,13 @@ Built  as  the  onchain  protocol  of  the  Open  Captable  Format  (OCF)  stand
 
 OCP  modernizes  ownership  structures  and  creates the technical foundation for digital and disintermediated equity markets  by  replacing  intermediaries  with  code  and  enabling  previously  impossible  applications  (DeFi),  from collateralizing  private  equity  for  loans  to  enforcing  vesting  schedules  or  settling  transactions  across  different blockchains. 
 
-Authors & Contributors 
+_Authors & Contributors_
 
-_Thibauld Favre (Fairmint), Joris Delanoue (Fairmint), Victor Mimo (Fairmint), Adam Momen (Fairmint), Alex Fong (Plural)_
+Thibauld Favre ([Fairmint](https://fairmint.com)), Joris Delanoue ([Fairmint](https://fairmint.com)), Victor Mimo ([Fairmint](https://fairmint.com)), Adam Momen ([Fairmint](https://fairmint.com)), Alex Fong ([Plural](https://www.pluralfinance.com))
 
+_Release date_
+
+The Open Cap Table Protocol whitepaper was [released on May 15th, 2025](https://www.fairmint.com/press/fairmint-releases-whitepaper-for-open-cap-table-protocol-to-advance-on-chain-equity-securities).
 
 # Introduction
 
@@ -97,3 +100,34 @@ The transaction system implements  distinct event types for each cap table opera
 ● Compensation  Events:  Option  grants,  vesting  events,  and  exercises  are  recorded  with  their  specific parameters.  The  system  maintains  connections  between  grants  and  their  stock  plans,  tracking  how  each grant affects the overall share pool. 
 
 Traditional offchain cap tables are plagued by inefficiencies—manual reconciliation, fragmented records, and opaque ownership  tracking.  In  contrast,  this  event-driven  architecture  eliminates  these  frictions.  Every  state  change  is programmatically verifiable, removing the need for manual reconciliation. The complete audit trail allows ownership to  be  verified  at  any  point  by  replaying events, ensuring transparency. Regulatory compliance is also strengthened through immutable record-keeping, reducing errors and disputes inherent in offchain systems.
+
+
+# Diamond Pattern 
+
+The  Diamond  Pattern  [7]  is  a  smart  contract  architecture  designed  to  overcome  the  limitations  of  monolithic contracts.  By  splitting  functionality  across  multiple  facets—each  acting  as  its  own contract while sharing a unified storage layer—it eliminates byte-size constraints and optimizes gas efficiency. This modular design ensures scalability and  enables controlled upgrades, allowing the cap table to evolve without disrupting its core integrity. Without this approach, traditional contract architectures would hit storage limits or become prohibitively expensive. 
+ 
+## Core Architecture: a factory contract and a facet system 
+
+The factory contract manages consistent deployment and initialization of new cap tables. For each deployment, it: 
+
+1. Creates the foundational  diamond contract 
+2. Sets up the initial issuer configuration
+3. Installs the core facets
+4. Initializes access control 
+
+This standardized process ensures that every cap table starts with proper security controls and data structures while enabling future extensibility. 
+
+The facet system organizes functionality into logical components that align with cap table operations: 
+
+●  Core  facets  manage  fundamental  data  structures—issuer  details,  stock  classes,  and  stakeholder  records. These facets implement strict access controls and validation logic to maintain data integrity. 
+
+●  Operation  facets  handle  dynamic  processes  like  stock  issuance,  transfers,  and  conversions.  Each  facet implements specialized logic for its security type while maintaining consistent event generation and position tracking.  Extension  facets  demonstrate  the  system's  ability  to  add  new  functionality.  Each  extension maintains proper access control while gaining immediate access to the core storage layer, enabling seamless integration with existing cap table data. 
+
+<img width="70%" alt="Diagram representing OCP simplified architecture" src="https://github.com/user-attachments/assets/e0b6c11d-f7eb-4e92-a5c0-8d62c207a56a" />
+  
+## Storage Model 
+
+The  storage  model  implemented  respects  the  Diamond  Storage  pattern.   All  facets  operate  on  a  common  state, eliminating cross-contract calls while enabling atomic updates across different aspects of the cap table. This unified storage approach is crucial for maintaining data consistency during complex operations like security conversions or corporate actions. 
+
+The  upgrade  system enables controlled evolution of the protocol. New facets can be added to implement additional features,  existing  facets  can  be  replaced  to  fix  bugs,  and  storage  models  can  be  extended  to support new security types. Each upgrade preserves existing data while maintaining proper access controls.
+
