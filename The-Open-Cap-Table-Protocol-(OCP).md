@@ -71,6 +71,29 @@ Four distinct security types form the basis of the protocol, each with its behav
 
 ● Equity-based compensation: Refers to options (ISO, NSO),   restricted stock units (RSUs), phantom shares, restricted stock awards (RSAs) and are tightly integrated with stock plans. The system tracks exercise prices, vesting schedules, and other grant-specific terms. When exercises occur, the protocol automatically validates conditions and creates the resulting stock positions. 
 
-●  Warrant:  Benefits  from  their  own specialized tracking, managing exercise conditions and purchase prices. The  system  maintains  the  relationship  between  warrants  and  their  underlying  stock  classes,  enabling controlled exercise operations when conditions are met. 
+● Warrant:  Benefits  from  their  own specialized tracking, managing exercise conditions and purchase prices. The  system  maintains  the  relationship  between  warrants  and  their  underlying  stock  classes,  enabling controlled exercise operations when conditions are met. 
 
 While these four security types cover most common scenarios, the protocol's modular design enables the addition of new security types as market needs evolve.
+
+# Open Cap Table Format and Event Architecture
+
+The top US securities law firms came together to create the Open Captable Format (OCF) [5][6]. For the first time, an industry-backed  standard  emerged 
+for  representing  capitalization  data,  marking  a  pivotal  shift  toward commoditization of cap table management. This wasn't just another technical specification—it was the industry's top legal  minds  agreeing  on  a)  how  to  represent  every  aspect  of  private  company  ownership  and  b)  how  to  bring capitalization data control back to the stakeholders, after years of virtual lockup by SaaS cap table vendors. 
+
+The  Saas  cap  table  platforms  ended  up  joining  the  coalition,  implementing  capitalization  data  import  and  export functions  using  this  new  standard  format.  This  effectively  enables  companies  to  maintain  ownership of their data regardless  of  which  service  providers  they  choose.  Law  firms  can  verify  cap  tables  using standardized tools. Most importantly, the industry has a common language for representing ownership—from simple common stock issuances to complex convertible instruments with specific rights and preferences. 
+
+Recognizing OCF's transformative potential early, we became participants in the initiative, giving technical feedback and porting the standard onchain. Enabling OCF as both a data standard and a foundation for programmatic equity operations. 
+
+## Event-Driven Model 
+
+Traditional  cap  table  systems  use  mutable  records  that  update  share  counts  and  ownership  directly,  the  protocol enforces an immutable event log that captures the complete history of a cap table. Each operation generates specific events that are appended to this log, creating a verifiable chain of transactions. When shares are issued, for example, the  system  doesn't  simply  update  a  number—it  records  an  issuance  event  containing  quantity,  price,  stakeholder details, and associated terms. 
+
+The transaction system implements  distinct event types for each cap table operation: 
+
+● Investment  Operations:  Convertible  security  events  record  investment  amounts,  conversion  terms,  and seniority  relationships.  When  conversions  occur,  the  system  generates  linked  events  showing  the relationship between the original investment and resulting stock positions. 
+
+● Stock Operations: Events capture issuances, transfers, and cancellations, recording share quantities, prices, and stakeholder details. Each transfer maintains the link between source and destination positions, enabling complete ownership tracing. 
+
+● Compensation  Events:  Option  grants,  vesting  events,  and  exercises  are  recorded  with  their  specific parameters.  The  system  maintains  connections  between  grants  and  their  stock  plans,  tracking  how  each grant affects the overall share pool. 
+
+Traditional offchain cap tables are plagued by inefficiencies—manual reconciliation, fragmented records, and opaque ownership  tracking.  In  contrast,  this  event-driven  architecture  eliminates  these  frictions.  Every  state  change  is programmatically verifiable, removing the need for manual reconciliation. The complete audit trail allows ownership to  be  verified  at  any  point  by  replaying events, ensuring transparency. Regulatory compliance is also strengthened through immutable record-keeping, reducing errors and disputes inherent in offchain systems.
