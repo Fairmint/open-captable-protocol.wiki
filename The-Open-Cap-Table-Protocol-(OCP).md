@@ -181,9 +181,9 @@ When deployed on privacy-enabled blockchain networks[8][9], OCP leverages the in
 
 In  these  environments,  the  underlying  blockchain  infrastructure  already  handles  many  privacy  concerns  through domain-based  isolation,  confidential  transactions,  or  similar  mechanisms.  This  alignment  allows  OCP  to  focus on equity-specific functionality while the network provides the privacy foundation, creating a seamless integration that maintains high standards of confidentiality with minimal additional complexity. 
 
-Each  issuer's  cap  table  can  operate  within  the  network's  privacy  boundaries,  where  only  authorized  participants access  specific  data  according  to  their  roles  and  entitlements.  This  approach  is  particularly  effective for regulated environments, enabling transfer agents and issuers to maintain a unified view of ownership records while satisfying jurisdictional privacy constraints. 
+Each  issuer's  cap  table  can  operate  within  the  network's  privacy  boundaries,  where  only  authorized  participants access  specific  data  according  to  their  roles  and  entitlements.  This  approach  is  particularly  effective for regulated environments, enabling transfer agents and issuers to maintain a unified view of ownership records while satisfying jurisdictional privacy constraints.
 
-## Public Blockchain Networks
+## Public Blockchain Networks
 
 On  public  blockchains,  OCP's  architecture  incorporates  additional  layers  of  protection  through  application-level privacy  solutions.  This  approach  expands  OCP's  utility  to  widely  accessible  blockchain  environments  while maintaining appropriate confidentiality. 
 
@@ -198,3 +198,29 @@ Regardless  of  the  underlying  blockchain  environment,  OCP's  identity  arch
 The identity verification flow implements a strict separation of concerns: regulated operators and/or issuers confirm identities  off-chain  through  standard  KYC/AML  procedures,  then  create  corresponding  on-chain  identifiers  using cryptographic  approaches  rather  than  personally  identifiable  data.  These  identifiers  enable  secure  transaction processing while maintaining a verifiable audit trail that satisfies regulatory requirements. 
 
 Through this layered approach to privacy, OCP creates a framework that adapts to diverse regulatory environments and blockchain architectures while consistently protecting sensitive stakeholder information. 
+
+# Active Positions 
+
+The position management system forms the core of cap table operations, tracking real-time ownership while enabling 
+complex transactions. Each security type maintains its own position structure, optimized for its specific requirements. 
+
+## Position Management 
+
+Stock positions track share quantities and prices, maintaining links to their stock classes. When transfers occur, the system automatically consolidates positions and tracks new prices. This consolidation process maintains transaction history while simplifying future operations. 
+
+The transfer system handles partial transfers through sophisticated position splitting. When a stakeholder transfers a portion of their holdings, the system: 
+
+1.  Consolidates relevant source positions  
+2.  Creates new positions for the transferred shares 
+3.  Maintains remainder positions for the original holder 
+4.  Updates all related indices and mappings 
+
+Corporate actions such as stock split or conversion, are handled through specialized position operations. Stock split automatically  adjusts  quantities  across  all  affected  positions.  Conversion  creates  new  positions  while  maintaining links to the original securities. These operations preserve the complete audit trail while ensuring accurate ownership records. 
+
+## Position Validation 
+
+Every position operation undergoes multiple validation layers: 
+
+● Share  authorization  checks  ensure  operations  remain  within  issuer  and  class  limits.  The  system  tracks available  shares  at  multiple  levels,  preventing  unauthorized  dilution  while  enabling  controlled  issuance programs. 
+
+● Transfer  restrictions  are  enforced  through  programmable  rules.  Vesting  schedules,  lockup  periods,  and regulatory requirements are checked before any transfer is executed. This ensures compliance while enabling automated processing of approved transactions. 
