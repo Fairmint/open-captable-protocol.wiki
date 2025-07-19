@@ -29,7 +29,8 @@ OCP unlocks a new design space for equity securities by delivering unparalleled 
 
 <img width="70%" alt="The Path to Regulated DeFi" src="https://github.com/user-attachments/assets/663c80c8-c228-41d8-b022-35d5e6263501" />
 
-# System Overview 
+
+# System Overview
 
 OCP is open source under the MIT license, with all code available in the official [Open Captable Protocol repository](https://github.com/Open-Captable-Protocol/ocp) and upcoming (read "less stable") versions available at [Fairmint's repository](https://github.com/Fairmint/open-captable-protocol).
 
