@@ -104,9 +104,9 @@ Traditional offchain cap tables are plagued by inefficiencies—manual reconcili
 
 # Diamond Pattern 
 
-The  Diamond  Pattern  [7]  is  a  smart  contract  architecture  designed  to  overcome  the  limitations  of  monolithic contracts.  By  splitting  functionality  across  multiple  facets—each  acting  as  its  own contract while sharing a unified storage layer—it eliminates byte-size constraints and optimizes gas efficiency. This modular design ensures scalability and  enables controlled upgrades, allowing the cap table to evolve without disrupting its core integrity. Without this approach, traditional contract architectures would hit storage limits or become prohibitively expensive. 
- 
-## Core Architecture: a factory contract and a facet system 
+The  Diamond  Pattern  [7]  is  a  smart  contract  architecture  designed  to  overcome  the  limitations  of  monolithic contracts.  By  splitting  functionality  across  multiple  facets—each  acting  as  its  own contract while sharing a unified storage layer—it eliminates byte-size constraints and optimizes gas efficiency. This modular design ensures scalability and  enables controlled upgrades, allowing the cap table to evolve without disrupting its core integrity. Without this approach, traditional contract architectures would hit storage limits or become prohibitively expensive.
+
+## Core Architecture: a factory contract and a facet system
 
 The factory contract manages consistent deployment and initialization of new cap tables. For each deployment, it: 
 
@@ -124,10 +124,50 @@ The facet system organizes functionality into logical components that align with
 ●  Operation  facets  handle  dynamic  processes  like  stock  issuance,  transfers,  and  conversions.  Each  facet implements specialized logic for its security type while maintaining consistent event generation and position tracking.  Extension  facets  demonstrate  the  system's  ability  to  add  new  functionality.  Each  extension maintains proper access control while gaining immediate access to the core storage layer, enabling seamless integration with existing cap table data. 
 
 <img width="70%" alt="Diagram representing OCP simplified architecture" src="https://github.com/user-attachments/assets/e0b6c11d-f7eb-4e92-a5c0-8d62c207a56a" />
-  
-## Storage Model 
+
+## Storage Model 
 
 The  storage  model  implemented  respects  the  Diamond  Storage  pattern.   All  facets  operate  on  a  common  state, eliminating cross-contract calls while enabling atomic updates across different aspects of the cap table. This unified storage approach is crucial for maintaining data consistency during complex operations like security conversions or corporate actions. 
 
 The  upgrade  system enables controlled evolution of the protocol. New facets can be added to implement additional features,  existing  facets  can  be  replaced  to  fix  bugs,  and  storage  models  can  be  extended  to support new security types. Each upgrade preserves existing data while maintaining proper access controls.
+
+# Role-Based Access Control
+
+Cap table management requires strict controls to maintain compliance with securities regulations. With this in mind, 
+we  designed  a  comprehensive  role-based  access  control  system  that  has  been  designed  to  enable  programmatic 
+interactions while enforcing proper authorization. 
+
+## Authorization Model 
+
+The system defines three primary roles, each with specific capabilities: 
+
+● The Admin role maintains control over fundamental cap table configuration. This includes managing share authorizations, creating new stock classes, and controlling protocol upgrades. Admin operations are limited to essential configuration tasks, maintaining separation of concerns from day-to-day operations. 
+
+● The  Operator  role  enables  regulated  entities  like  transfer  agents  and  broker-dealers  to  manage  cap table operations.  These  entities  can  execute  regulated  transactions,  manage  stakeholder  identities,  and  access complete cap table data. This role is crucial for maintaining compliance while enabling efficient operations. 
+
+● The  Investor  role  provides  stakeholders with secure access to their own holdings. Investors can view their positions, verify transaction history, and participate in authorized operations.  
+
+# Regulatory Integration 
+
+Meeting stringent securities regulations and data protection requirements is a cornerstone of OCP’s architecture. The protocol  enforces  compliance  at  every  step, ensuring that only authorized, regulated entities can execute or approve transactions and maintain official ownership records. At the same time, robust event logging and immutable onchain history provide complete audit trails, enabling quick verification by regulators or external auditors. 
+
+1.  Securities Compliance 
+    * Transfer  Agents  and  Issuers: Retain direct oversight of cap tables, maintaining records that meet official  ownership  and  transaction  documentation  standards.  This preserves the chain of custody for each share, supporting mandatory filings and disclosures. 
+
+    * Broker-Dealers  (Operators):  Gain  controlled  access  to  core  ownership  data,  allowing  them  to facilitate  secondary  market  transactions  within  legal boundaries (e.g., accredited investor checks, transfer  restrictions,  lockups).  Built-in  role-based  access  prevents  unauthorized  actions  while simplifying day-to-day operations. 
+
+2. Identity Verification & Privacy 
+
+    * Secure  Mapping  System:  Issuers  and/or  regulated  operators  validate  stakeholder  identities offchain, creating onchain identifiers decoupled from personal information. This ensures full legal compliance  with  KYC/AML  and  other  identity  checks  without  exposing  sensitive  data  on  the 
+blockchain. 
+
+    * Separation of Concerns: Personal data stays offchain, while transaction records remain public and immutable—balancing transparency for regulatory oversight with confidentiality for individuals. 
+
+3.  Enforcement of Regulatory Constraints 
+
+    * Programmable Controls: OCP’s smart contracts automatically enforce transfer restrictions, vesting schedules, and other compliance rules (e.g., ownership thresholds, accredited status verification). 
+
+    * Real-Time  Audits:  Every  transaction  is  captured  in  an  immutable  event  log,  making  it straightforward to audit the system’s state at any point in time—an essential feature for satisfying record-keeping and reporting obligations. 
+
+By  combining  role-based  permissions,  onchain  event  logging,  and offchain identity management, OCP exceeds the usual  requirements  for  regulated  securities  handling,  creating  a  transparent  yet  secure  environment  for  modern equity markets.
 
