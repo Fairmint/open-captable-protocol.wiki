@@ -210,8 +210,8 @@ Stock positions track share quantities and prices, maintaining links to their st
 
 The transfer system handles partial transfers through sophisticated position splitting. When a stakeholder transfers a portion of their holdings, the system: 
 
-1.  Consolidates relevant source positions  
-2.  Creates new positions for the transferred shares 
+1.  Consolidates relevant source positions
+2.  Creates new positions for the transferred shares
 3.  Maintains remainder positions for the original holder 
 4.  Updates all related indices and mappings 
 
@@ -235,6 +235,85 @@ This modular design fosters a dynamic ecosystem of extensions, allowing develope
 
 Historically,  physical  share  certificates  provided tangible proof of equity ownership—something shareholders could hold  in  their  hands.  This  extension  reimagines  this traditional certificate as an onchain certificate in the form of a non-transferable NFT, providing: 
 
-●  Real-Time Visibility: Ownership details automatically update when share transfers or vesting events alter stakeholder positions. 
-●  Privacy Preservation: Anonymous identifiers ensure no personal data appears onchain. 
+●  Real-Time Visibility: Ownership details automatically update when share transfers or vesting events alter stakeholder positions.
+
+●  Privacy Preservation: Anonymous identifiers ensure no personal data appears onchain.
+
 ●  Easy Integration: External applications, such as cap table dashboards or financing platforms, can query NFT metadata in real-time, eliminating manual reconciliations and streamlining verification processes.
+
+# Beyond Tokens: A New Approach to Cap Tables 
+
+Transferable  tokens  introduce  significant  legal  uncertainty  and  operational  challenges.  Questions  often  arise regarding  whether  a  token  triggers  the  exercise  of  a  token  warrant,  how  its  transferability  is  enforced,  or  if  the underlying legal agreements even recognize a token as a representation of equity. Automatically issuing transferable tokens  can  expose  issuers  to  contractual  ambiguities  and  unintended  obligations.  Moreover,  current  securities regulations  impose  strict  controls  on  the  unrestricted  transfer  of  tokens,  typically  requiring  involvement  from regulated intermediaries such as broker-dealers. 
+
+In  contrast,  OCP  fundamentally  reimagines  equity  management  by  treating  cap  tables—not  tokens—as  the  core ownership mechanism. Rather than defaulting to the issuance of transferable tokens, OCP implements cap tables as a series  of smart contracts that record equity ownership onchain. This token-agnostic model creates a precise, legally robust digital record that prioritizes clarity, compliance, and verifiability. 
+
+## Key Principles Underpinning OCP’s Approach 
+
+1. Immutable Ownership Record. By  recording  every  change  in  equity  onchain,  OCP  creates  a  single,  definitive  source  of  truth  that 
+stakeholders—such as transfer agents—can rely on with confidence. 
+
+2. Token-Agnostic Flexibility. OCP  does  not  require  the  issuance  of  transferable  tokens;  however,  it  remains  open  to  integrating 
+tokenization frameworks when market and regulatory conditions allow (e.g., Directive Tokenization). 
+
+3.  Legal Certainty. By  ensuring that the onchain record unequivocally represents actual equity ownership, OCP provides clear legal standing and avoids the ambiguities often tied to tokens. 
+
+4.  Minimized Issuer Risk. Decoupling  ownership  records  from  token  transfers  protects  issuers from unintended contractual pitfalls, reducing exposure to legal liabilities. 
+
+5.  Regulatory Compliance. Focusing  solely  on  recording  ownership  allows  OCP  to  circumvent  the  complexities  of  free  token transferability. At  the  same  time,  the  protocol  can  integrate with compliant token solutions under proper regulatory frameworks. 
+
+6.  Future-Proof Integration. OCP’s  design  remains  highly  adaptable. Its extension-based architecture and token-agnostic model enable new  features—such  as  automated  compliance  checks  or advanced tokenization methods—to be seamlessly incorporated. 
+
+## Looking Ahead 
+
+Ultimately, OCP’s design treats the cap table as the definitive record of equity—ensuring that every ownership change is immutably recorded onchain. OCP offers a secure, auditable, and legally robust foundation for managing equity by deprioritizing  transferable  tokens  while  remaining  flexible  enough  to  integrate  under  the  right  conditions.  This approach  reflects  a  commitment  to  delivering  a  future-proof  solution  that  aligns  with  evolving  financial  and regulatory landscapes—without being confined to a one-size-fits-all token model. 
+
+# Practical Applications
+
+The  protocol  has  moved  beyond  theory  into  active  production  on  Base  L2,  supporting  multiple  platforms  and real-world use cases. Fairmint[13] and Plural Energy are both leveraging OCP on Base, demonstrating its scalability and efficiency in private market securities. 
+
+Fairmint[14]  is  using  OCP  in  production  as  its  core  cap table infrastructure and, to this day, recorded over $1B in equity value onchain. This implementation spans companies from early-stage startups to later-stage private entities, validating the system's flexibility across different company stages and structures. 
+
+For  Plural  Energy  [15],  the  protocol is the settlement layer for their clean energy tokens, enabling instant, onchain settlement of assets and payments between purchasers and issuer. Transactions are recorded atomically, and the OCP smart  contracts  ensure  compliance  with  existing  regulations.  To  date,  $30M  in  assets  have  been  settled  onchain, marking real traction in bringing energy markets onchain. 
+
+## Use Case I: Fairmint 
+
+### Context
+
+Fairmint brings equity onchain—making it easy to issue, manage, and transfer. As an active member of the Open Cap 
+Table  Coalition,  Fairmint  championed  the  onchain  implementation  of  the  Open  Cap  Table  Format  (OCF)  and 
+integrated  it  into  its  product  suite,  delivering  companies—from  early-stage  startups  to  later-stage  private 
+enterprises—with the tools to unlock the benefits of onchain equity. 
+
+### Implementation & Results 
+
+●  Total Asset Value Onchain: Over $1B in equity has already been recorded by Fairmint, demonstrating OCP’s scalability and resilience. 
+
+●  Flexibility:  OCP  accommodates  multiple  company  stages  and  share  structures,  staying  agile as cap tables become more complex. 
+
+●  EVM Core Integration: Fairmint relies on OCP as its primary cap table system on Base L2, benefiting from a hybrid onchain/offchain design. 
+
+●  Beyond  EVM:  A  full Rust implementation for Solana is in progress, retaining feature parity with the EVM version and validating cost-efficiency alongside higher performance. 
+
+●  Privacy-Enabled Network Integration: Fairmint has joined the Canton Network as a validator, with a daml implementation  of  OCP  in  progress.  This  enables  Fairmint  to  offer  OCP  on  Canton's  privacy-preserving architecture in the future. 
+
+### Vision 
+
+Fairmint’s  mission  is  to  move  equity  onchain.  As  a  registered  Transfer  Agent,  it  fulfills  the  original  vision  of  a distributed  network  of  regulated agents and issuers, enabling seamless, onchain equity transactions and settlement without  intermediaries.  By  bringing  equity  onchain,  Fairmint  aims  to  drive  a  new  wave  of  innovation  in  capital formation and liquidity mechanisms.
+
+## Use Case II: Plural Energy 
+
+### Context
+
+Plural  Energy  required  a  modern  settlement  layer  for  clean  energy  tokens  that  could  atomically  process  asset transfers (energy tokens) and payments under strict compliance rules. 
+
+### Implementation & Results 
+
+●  Settlement  Layer  on  Base  L2:  Plural  Energy  used  OCP  to  execute  asset  and  payment  transactions simultaneously, ensuring instant and verifiable onchain settlement. 
+
+●  Regulatory  Compliance:  Automated  compliance  checks  reduce  risk  and  streamline  interactions  between purchasers and issuers. 
+
+●  Onchain Volume: Over $30M in assets have already been settled onchain for Web3-enabled energy markets.. 
+
+### Vision
+
+Plural  Energy  sees  OCP  as  a  foundation  for  further  innovation  in  tokenized  energy  markets,  enabling  scalable, transparent trading of clean energy assets and fostering global participation. 
