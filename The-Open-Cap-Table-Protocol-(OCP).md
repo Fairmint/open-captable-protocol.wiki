@@ -364,7 +364,7 @@ We thank the following reviewers for their valuable feedback:
 * Alex Fagella, Day One 
 * Yev Muchnik, Launch Legal 
 
-References 
+# References
 
 [1] Securities and Exchange Commission. Securities Transaction Settlement Cycle Concept Release. SEC.gov, 2015. 
 Available at: https://www.sec.gov/files/rules/concept/2015/34-76743.pdf. The Paperwork Crisis can be found on 
