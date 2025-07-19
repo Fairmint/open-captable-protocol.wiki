@@ -147,7 +147,7 @@ The system defines three primary roles, each with specific capabilities:
 
 ● The  Investor  role  provides  stakeholders with secure access to their own holdings. Investors can view their positions, verify transaction history, and participate in authorized operations.  
 
-# Regulatory Integration 
+## Regulatory Integration 
 
 Meeting stringent securities regulations and data protection requirements is a cornerstone of OCP’s architecture. The protocol  enforces  compliance  at  every  step, ensuring that only authorized, regulated entities can execute or approve transactions and maintain official ownership records. At the same time, robust event logging and immutable onchain history provide complete audit trails, enabling quick verification by regulators or external auditors. 
 
@@ -171,3 +171,30 @@ blockchain.
 
 By  combining  role-based  permissions,  onchain  event  logging,  and offchain identity management, OCP exceeds the usual  requirements  for  regulated  securities  handling,  creating  a  transparent  yet  secure  environment  for  modern equity markets.
 
+# Built-In Privacy 
+
+Privacy-by-design  is  foundational  to  OCP's  architecture,  ensuring  appropriate  protection  of  sensitive  equity information  while  maintaining  the transparency required of a definitive settlement layer. As the source of truth for ownership records, OCP implements privacy controls that balance confidentiality requirements with the operational visibility  needed by authorized participants. The specific privacy guarantees and mechanisms employed by OCP are tailored  to  the  capabilities  of  the  underlying  blockchain  infrastructure,  allowing  the  protocol  to  optimize confidentiality across diverse deployment environments. 
+
+## Privacy-Enabled Blockchain Networks 
+
+When deployed on privacy-enabled blockchain networks[8][9], OCP leverages the inherent confidentiality features of these  platforms  to  simplify  privacy  implementation. Such networks offer built-in privacy capabilities that naturally complement OCP's architecture. 
+
+In  these  environments,  the  underlying  blockchain  infrastructure  already  handles  many  privacy  concerns  through domain-based  isolation,  confidential  transactions,  or  similar  mechanisms.  This  alignment  allows  OCP  to  focus on equity-specific functionality while the network provides the privacy foundation, creating a seamless integration that maintains high standards of confidentiality with minimal additional complexity. 
+
+Each  issuer's  cap  table  can  operate  within  the  network's  privacy  boundaries,  where  only  authorized  participants access  specific  data  according  to  their  roles  and  entitlements.  This  approach  is  particularly  effective for regulated environments, enabling transfer agents and issuers to maintain a unified view of ownership records while satisfying jurisdictional privacy constraints. 
+
+## Public Blockchain Networks
+
+On  public  blockchains,  OCP's  architecture  incorporates  additional  layers  of  protection  through  application-level privacy  solutions.  This  approach  expands  OCP's  utility  to  widely  accessible  blockchain  environments  while maintaining appropriate confidentiality. 
+
+For  enhanced  privacy  in  these  environments,  OCP  maintains  permanent  monitoring  of  emerging  encryption technologies  such  as  Fully  Homomorphic  Encryption  (FHE),  which  may  eventually  offer  new  possibilities  for confidential data processing in public blockchain contexts[10][11]. Various network extensions also focus on privacy with support for confidential transactions as token extensions.[12] 
+
+In the meantime, OCP applies careful data partitioning to ensure that sensitive information remains protected. The protocol maintains appropriate separation between public and private data, with sensitive elements stored in secure off-chain systems while public blockchains handle non-sensitive transaction records. 
+
+## Unified Identity Architecture 
+
+Regardless  of  the  underlying  blockchain  environment,  OCP's  identity  architecture  maintains  consistent  privacy principles.  Personal  information  (PII)  remains entirely off-chain, while on-chain operations rely on pseudonymous identifiers that cannot be reverse-engineered to reveal stakeholder identities. 
+
+The identity verification flow implements a strict separation of concerns: regulated operators and/or issuers confirm identities  off-chain  through  standard  KYC/AML  procedures,  then  create  corresponding  on-chain  identifiers  using cryptographic  approaches  rather  than  personally  identifiable  data.  These  identifiers  enable  secure  transaction processing while maintaining a verifiable audit trail that satisfies regulatory requirements. 
+
+Through this layered approach to privacy, OCP creates a framework that adapts to diverse regulatory environments and blockchain architectures while consistently protecting sensitive stakeholder information. 
